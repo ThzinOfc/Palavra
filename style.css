@@ -359,3 +359,73 @@ body {
     max-width: 700px; 
     margin-top: 10px;
 }
+/* ===================================================
+   OTIMIZAÇÃO PARA CELULARES (TELAS ATÉ 600PX)
+====================================================== */
+@media (max-width: 600px) {
+    /* --- 1. AJUSTES GERAIS DO CABEÇALHO --- */
+    .game-header {
+        max-width: 95%;
+        padding: 10px 0;
+    }
+    .game-title {
+        font-size: 28px; /* Título um pouco menor no celular */
+    }
+
+    /* --- 2. TERMO NORMAL (ABA PRINCIPAL) --- */
+    .game-content {
+        transform: scale(1.0) !important; /* Reseta o zoom do monitor */
+        margin-top: 10px;
+    }
+    
+    /* Diminui os quadrados do Termo para caber na largura do celular */
+    .tile {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+    #board, .row {
+        gap: 4px;
+    }
+
+    /* --- 3. DUETO NO CELULAR --- */
+    .dueto-content {
+        /* Encolhe os dois tabuleiros proporcionalmente para caberem lado a lado */
+        transform: scale(0.58) !important; 
+        transform-origin: top center;
+    }
+    .dueto-content .boards-container {
+        gap: 12px; /* Diminui o espaço entre os dois tabuleiros */
+    }
+
+    /* --- 4. QUARTETO NO CELULAR (A GRANDE SACADA!) --- */
+    /* Em telas grandes os 4 ficam em linha, mas no celular não cabe.
+       Esta regra força o Quarteto a voltar a ser um quadrado 2x2 no smartphone! */
+    .quarteto-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important; 
+        gap: 10px !important;
+    }
+    .quarteto-content {
+        transform: scale(0.58) !important; /* Ajusta o zoom para o bloco 2x2 caber perfeito */
+        transform-origin: top center;
+    }
+
+    /* --- 5. TECLADO ADAPTÁVEL --- */
+    #keyboard {
+        max-width: 100% !important;
+        padding: 0 4px;
+        gap: 6px;
+    }
+    .keyboard-row {
+        gap: 4px;
+    }
+    .key {
+        height: 46px; /* Teclas ligeiramente mais baixas e fáceis de tocar com o polegar */
+        font-size: 12px;
+        border-radius: 3px;
+    }
+    .key.wide {
+        font-size: 10px;
+    }
+}
