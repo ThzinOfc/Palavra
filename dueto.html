@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dueto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<nav class="top-nav">
+        <div class="nav-links">
+            <a href="index.html" style="text-decoration: none; color: inherit;">termo</a>
+            <a href="dueto.html" class="active" style="text-decoration: none; color: inherit;">dueto</a>
+            <a href="quarteto.html" style="text-decoration: none; color: inherit;">quarteto</a>
+        </div>
+        <div class="nav-icon" id="btn-info">&#9432;</div>
+    </nav>
+
+    <header class="game-header">
+        <div class="header-buttons left">
+            <button class="icon-button" id="btn-menu">&#9660;</button>
+            <button class="icon-button" id="btn-help">?</button>
+        </div>
+        <h1 class="game-title">DUETO</h1>
+        <div class="header-buttons right">
+            <button class="icon-button" id="btn-stats">&#128202;</button>
+            <button class="icon-button" id="btn-settings">&#9881;</button>
+        </div>
+    </header>
+
+    <main class="game-content dueto-content">
+        <div class="boards-container">
+            <div id="board-1" class="board"></div>
+            <div id="board-2" class="board"></div>
+        </div>
+        
+        <div id="message-container"></div>
+        <div id="keyboard"></div>
+    </main>
+
+    <div id="help-modal" class="modal">
+        <div class="modal-content tutorial-content">
+            <span class="close-btn" id="close-help">&times;</span>
+            <h2>COMO JOGAR</h2>
+            <p>Descubra as duas palavras certas em 7 tentativas.</p>
+            <p>Depois de cada palpite, as peças mostram o quão perto você está da solução em cada tabuleiro.</p>
+
+            <div class="tutorial-examples">
+                <p><strong>Exemplos</strong></p>
+                <div class="row tutorial-row">
+                    <div class="tile correct">T</div>
+                    <div class="tile">E</div>
+                    <div class="tile">R</div>
+                    <div class="tile">M</div>
+                    <div class="tile">O</div>
+                </div>
+                <p>A letra <strong>T</strong> faz parte da palavra e está na posição correta.</p>
+
+                <div class="row tutorial-row">
+                    <div class="tile">P</div>
+                    <div class="tile">L</div>
+                    <div class="tile present">A</div>
+                    <div class="tile">C</div>
+                    <div class="tile">A</div>
+                </div>
+                <p>A letra <strong>A</strong> faz parte da palavra, mas em outra posição.</p>
+
+                <div class="row tutorial-row">
+                    <div class="tile">V</div>
+                    <div class="tile">I</div>
+                    <div class="tile">D</div>
+                    <div class="tile absent">E</div>
+                    <div class="tile">O</div>
+                </div>
+                <p>A letra <strong>E</strong> não faz parte da palavra.</p>
+            </div>
+            
+            <hr class="tutorial-divider">
+            <p>As palavras podem possuir letras repetidas.</p>
+        </div>
+    </div>
+
+    <div id="stats-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-stats">&times;</span>
+            <h2>ESTATÍSTICAS DO DUETO</h2>
+            <p>Em breve! Aqui ficarão suas vitórias duplas.</p>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-settings">&times;</span>
+            <h2>CONFIGURAÇÕES</h2>
+            <p>Em breve!</p>
+        </div>
+    </div>
+
+    <script src="palavras.js"></script>
+    <script src="dueto.js"></script>
+</body>
+</html>

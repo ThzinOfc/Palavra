@@ -1,0 +1,361 @@
+body {
+    font-family: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #6E5C62; /* Cor exata do fundo */
+    color: white;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+}
+
+/* Barra preta superior */
+.top-nav {
+    width: 100%;
+    height: 45px;
+    background-color: #211A1E;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #8C8286;
+}
+
+.nav-links .active {
+    color: white;
+}
+
+.nav-icon {
+    background-color: white;
+    color: #211A1E;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Cabeçalho do Jogo */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 15px 0;
+    box-sizing: border-box;
+}
+
+.game-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-button {
+    background: none;
+    border: 1px solid #8C8286;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+/* Área Central */
+.game-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+    margin-top: 20px;
+    width: 100%;
+    
+    /* TRUQUE DO ZOOM AQUI */
+    transform: scale(1.1); /* 1.2 significa 20% maior. 1.3 é 30%, etc. */
+    transform-origin: top center; /* Garante que o zoom cresça para baixo, sem cobrir o topo */
+}
+
+/* Grade do Jogo (Dimensões originais) */
+#board {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 8px; /* Mais espaço entre os quadrados */
+    margin-bottom: 30px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.tile {
+    width: 65px;      /* Subimos para 65px */
+    height: 65px;     
+    background-color: #312A2C;
+    border: none;
+    font-size: 34px;  /* Letra maior para acompanhar */
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: transform 0.25s ease-in;
+}
+
+/* Efeito ao clicar na letra (seu recurso exclusivo) */
+.tile.selected {
+    border: 2px solid #A19A9D;
+    background-color: #554A4E;
+    box-sizing: border-box;
+}
+
+/* Cores de status */
+.correct { background-color: #3AA394 !important; }
+.present { background-color: #D3AD69 !important; }
+.absent { background-color: #312A2C !important; }
+
+/* Animação de Virada */
+.flip { animation: flipIn 0.5s ease forwards; }
+
+@keyframes flipIn {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(90deg); }
+    100% { transform: rotateX(0deg); }
+}
+
+/* Notificações no centro da tela */
+#message-container {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.toast {
+    background-color: white;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 16px;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Teclado (Largo e com teclas menores) */
+#keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;        /* Mais espaço entre as fileiras */
+    width: 100%;
+    max-width: 530px; /* Largura esticada para 530px */
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.key {
+    flex: 1;
+    height: 60px;     /* Teclas bem mais altas */
+    background-color: #4C4347;
+    border-radius: 4px;
+    border: none;
+    font-weight: bold;
+    font-size: 15px;  /* Fonte maior nas teclas */
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s;
+}
+
+.key:active {
+    transform: scale(0.95);
+}
+
+.key.wide {
+    flex: 1.5;
+    font-size: 13px;
+}
+/* ===============================
+   ESTILO DOS MODAIS (JANELAS)
+================================== */
+.modal {
+    display: none; /* Começa invisível */
+    position: fixed;
+    z-index: 200; /* Fica por cima de tudo no jogo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo preto transparente */
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #312A2C; /* Cor exata dos menus do Termo */
+    color: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 350px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    text-align: center;
+    border: 1px solid #4C4347;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #8C8286;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: white;
+}
+
+.modal h2 {
+    margin-top: 0;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.modal p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #D7DADC;
+}
+/* ===============================
+   AJUSTES DO TUTORIAL (COMO JOGAR)
+================================== */
+.tutorial-content {
+    text-align: left; /* Alinha o texto à esquerda */
+    padding: 20px 25px;
+}
+
+.tutorial-content h2 {
+    text-align: center; /* Mantém apenas o título no centro */
+    margin-bottom: 20px;
+}
+
+.tutorial-content p {
+    margin: 10px 0;
+}
+
+.tutorial-examples {
+    margin-top: 20px;
+}
+
+/* Diminui o tamanho dos quadradinhos apenas dentro do tutorial */
+.tutorial-row .tile {
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
+}
+
+.tutorial-row {
+    justify-content: flex-start; /* Alinha as letrinhas à esquerda */
+    margin: 15px 0 5px 0;
+}
+
+.tutorial-divider {
+    border: 0;
+    border-top: 1px solid #4C4347;
+    margin: 20px 0;
+}
+/* ===============================
+   AJUSTES PARA DUETO E QUARTETO
+================================== */
+.boards-container {
+    display: flex;
+    gap: 30px; /* Espaço entre o tabuleiro da esquerda e o da direita */
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+/* Serve tanto para o board único do Termo quanto para os múltiplos do Dueto */
+#board, .board {
+    display: grid;
+    grid-template-rows: repeat(7, 1fr); /* O Dueto tem 7 linhas/tentativas */
+    gap: 6px;
+    margin-bottom: 20px;
+}
+/* Zoom exclusivo para o Dueto */
+.dueto-content {
+    /* Como são dois tabuleiros, o zoom ideal costuma ser um pouco menor que o do Termo clássico (ex: 1.0 ou 1.1) para caber bem na tela */
+    transform: scale(1.0); 
+    transform-origin: top center;
+}
+
+/* Garante que o teclado do Dueto fique centralizado e largo o suficiente para os dois tabuleiros */
+.dueto-content #keyboard {
+    max-width: 600px; 
+}
+/* ===============================
+   AJUSTES PARA O QUARTETO
+================================== */
+/* Alinha os 4 tabuleiros em uma única linha */
+.quarteto-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 60px; /* Espaço entre os 4 tabuleiros */
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+/* O Quarteto precisa de 9 linhas em vez de 7 */
+.board-quarteto {
+    grid-template-rows: repeat(9, 1fr) !important;
+}
+
+/* Zoom ajustado para caber 4 tabuleiros na horizontal do seu monitor */
+.quarteto-content {
+    transform: scale(0.75); /* Se ainda não couber, diminua para 0.70 ou 0.65 */
+    transform-origin: top center;
+}
+
+/* Alarga um pouco o teclado para acompanhar o layout mais esticado */
+.quarteto-content #keyboard {
+    max-width: 700px; 
+    margin-top: 10px;
+}
